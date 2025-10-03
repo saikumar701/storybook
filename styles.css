@@ -1,0 +1,568 @@
+/* Adithi's Story - Book Layout Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Closed Book Cover Styles */
+.closed-book {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s ease-out;
+}
+
+.book-cover {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 20px;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+    border-radius: 20px 20px 0 0;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 1;
+}
+
+.cover-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cover-subtitle {
+    font-size: 18px;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.cover-author {
+    font-size: 16px;
+    color: #e74c3c;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.cover-image {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.image-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #2c3e50;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.cover-message {
+    background: linear-gradient(135deg, #fff5f5, #fef7f7);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #ffebee;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.cover-message p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.cover-message p:last-child {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: #e74c3c;
+}
+
+.open-book-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    font-family: 'Georgia', serif;
+    margin-top: 20px;
+}
+
+.open-book-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.open-book-btn:active {
+    transform: translateY(-1px);
+}
+
+.book-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.book {
+    display: flex;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+    min-height: 600px;
+    position: relative;
+}
+
+/* Book Spine */
+.book-spine {
+    width: 8px;
+    background: linear-gradient(180deg, #8b4513 0%, #654321 50%, #8b4513 100%);
+    position: relative;
+}
+
+.book-spine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 2px
+    );
+}
+
+/* Pages */
+.page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.left-page {
+    background: linear-gradient(145deg, #fafafa, #f0f0f0);
+    border-right: 1px solid #e0e0e0;
+}
+
+.right-page {
+    background: linear-gradient(145deg, #fefefe, #f8f8f8);
+    border-left: 1px solid #e0e0e0;
+}
+
+.page-content {
+    padding: 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Left Page - Illustration */
+.illustration-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 10px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9ecef;
+}
+
+.illustration-container img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.illustration-container img:hover {
+    transform: scale(1.02);
+}
+
+/* Right Page - Text Content */
+.author-name {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.story-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 40px 20px;
+}
+
+.story-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #2c3e50;
+    font-weight: 400;
+    text-align: justify;
+    margin: 0;
+    max-width: 100%;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #888;
+}
+
+/* Special styling for "The End" page */
+.story-text.the-end p {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: rainbow-text 3s ease-in-out infinite;
+}
+
+@keyframes rainbow-text {
+    0% { 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    25% { 
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    50% { 
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    75% { 
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    100% { 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    font-family: 'Georgia', serif;
+}
+
+.nav-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.nav-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.nav-btn:disabled {
+    background: linear-gradient(135deg, #cbd5e0, #a0aec0);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.page-indicator {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #2c3e50;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .book {
+        flex-direction: column;
+        max-width: 100%;
+        min-height: auto;
+    }
+    
+    .book-spine {
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(90deg, #8b4513 0%, #654321 50%, #8b4513 100%);
+    }
+    
+    .book-spine::before {
+        background: repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(0, 0, 0, 0.1) 1px,
+            transparent 2px
+        );
+    }
+    
+    .left-page {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .right-page {
+        border-left: none;
+    }
+    
+    .page-content {
+        padding: 25px;
+    }
+    
+    .story-text p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .story-text.the-end p {
+        font-size: 28px;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+/* Loading animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Dramatic Page Flip Effects */
+@keyframes boomFlip {
+    0% { 
+        transform: rotateY(0deg) scale(1);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+    25% { 
+        transform: rotateY(-15deg) scale(1.02);
+        box-shadow: 0 35px 70px rgba(0, 0, 0, 0.25);
+    }
+    50% { 
+        transform: rotateY(-25deg) scale(1.05);
+        box-shadow: 0 45px 90px rgba(0, 0, 0, 0.35);
+    }
+    75% { 
+        transform: rotateY(-15deg) scale(1.02);
+        box-shadow: 0 35px 70px rgba(0, 0, 0, 0.25);
+    }
+    100% { 
+        transform: rotateY(0deg) scale(1);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes pageFlipLeft {
+    0% { 
+        transform: rotateY(0deg) translateZ(0px);
+        z-index: 1;
+    }
+    50% { 
+        transform: rotateY(-90deg) translateZ(-20px);
+        z-index: 10;
+    }
+    100% { 
+        transform: rotateY(-180deg) translateZ(0px);
+        z-index: 1;
+    }
+}
+
+@keyframes pageFlipRight {
+    0% { 
+        transform: rotateY(0deg) translateZ(0px);
+        z-index: 1;
+    }
+    50% { 
+        transform: rotateY(90deg) translateZ(-20px);
+        z-index: 10;
+    }
+    100% { 
+        transform: rotateY(180deg) translateZ(0px);
+        z-index: 1;
+    }
+}
+
+@keyframes contentFade {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.book.boom-flip {
+    animation: boomFlip 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.page.flip-left {
+    animation: pageFlipLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d;
+}
+
+.page.flip-right {
+    animation: pageFlipRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d;
+}
+
+.page-content.flip-content {
+    animation: contentFade 0.8s ease-in-out;
+}
+
+/* Enhanced book container for 3D effects */
+.book {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.book:hover {
+    transform: translateY(-5px) rotateX(2deg);
+}
+
+/* Page shadows during flip */
+.page.flip-left::before,
+.page.flip-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        rgba(0, 0, 0, 0.1) 0%, 
+        rgba(0, 0, 0, 0.3) 50%, 
+        rgba(0, 0, 0, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.page.flip-left::before,
+.page.flip-right::before {
+    opacity: 1;
+}

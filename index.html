@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithi's Story - Interactive Storybook</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="book-container">
+        <!-- Closed Book Cover (Intro Page) -->
+        <div class="closed-book" id="closedBook">
+            <div class="book-cover">
+                <div class="cover-content">
+                    <div class="cover-title">Adithi's Story</div>
+                    <div class="cover-subtitle">A Journey of Growth & Friendship</div>
+                    <div class="cover-author">Created with ❤️ by Sai Kumar</div>
+                    <div class="cover-image">
+                        <img id="saiImage" src="" alt="Sai Kumar" style="display: none;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder" style="display: flex;">👨‍💻<br>Sai</div>
+                    </div>
+                    <div class="cover-message">
+                        <p>Hi Adithi! 👋</p>
+                        <p>It's me, Sai! I created this special storybook just for you to make your day better and bring a smile to your face. This is your story - a beautiful journey about growth, kindness, and the amazing person you are.</p>
+                        <p>I hope this brings you joy and reminds you of how wonderful you truly are! 💕</p>
+                    </div>
+                    <button class="open-book-btn" onclick="openBook()">📖 Open Book</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Book (Story Pages) -->
+        <div class="book" id="openBook" style="display: none;">
+            <!-- Left Page (Image) -->
+            <div class="page left-page">
+                <div class="page-content">
+                    <div class="illustration-container">
+                        <img id="storyImg" src="" alt="Story illustration">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book Spine -->
+            <div class="book-spine"></div>
+            
+            <!-- Right Page (Text) -->
+            <div class="page right-page">
+                <div class="page-content">
+                    <div class="author-name">SAI KUMAR</div>
+                    <div class="story-text">
+                        <p id="storyText">Loading story...</p>
+                    </div>
+                    <div class="page-number" id="pageNumber">1</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button id="prevBtn" class="nav-btn prev-btn">← Previous</button>
+            <span id="pageIndicator" class="page-indicator">Page 1 of 9</span>
+            <button id="nextBtn" class="nav-btn next-btn">Next →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
